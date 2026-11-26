@@ -258,6 +258,49 @@ services:
       - ${SUBS_CHECK_OUTPUT}
       - ${TIMEZONE_VOLUME}
 
+  flaresolverr_service:
+    #cpus: ${CPUS_FLARESOLVERR}                     # 最多用 1 个核心（4核机器上够用，不会抢占太多）
+    cpu_shares: ${CPUS_SHARES_FLARESOLVERR}        # 优先级中等（比 Portainer 高一点，比子转换低一点）
+    container_name: ${CONTAINER_FLARESOLVERR}      # flaresolverr 容器名称，来自 .env
+    deploy:                                        # 推荐写法
+      resources:
+        limits:
+          cpus: ${CPUS_FLARESOLVERR}               # flaresolverr 转码需要较多 CPU，给你 4 核
+          memory: ${MEM_LIMIT_FLARESOLVERR}        # 转码高峰给足空间
+        reservations:                              # 可选：保证最低资源
+          cpus: ${CPUS_MIN_FLARESOLVERR}
+          memory: ${MEM_LIMIT_MIN_FLARESOLVERR}
+    environment:                                   # flaresolverr 环境变量，来自 .env
+      - TZ=${TIMEZONE}
+      - LOG_LEVEL=${FLARESOLVERR_LOG_LEVEL}
+      #- HTTP_PROXY=${PROXY_HTTP}
+      #- HTTPS_PROXY=${PROXY_HTTPS}
+      #- ALL_PROXY=${PROXY_ALL}
+      #- NO_PROXY=${PROXY_NO}
+      #- http_proxy=${PROXY_HTTP}
+      #- https_proxy=${PROXY_HTTPS}
+      #- all_proxy=${PROXY_ALL}
+      #- no_proxy=${PROXY_NO}
+    image: ${IMAGE_FLARESOLVERR}                   # flaresolverr 镜像名称，来自 .env
+    init: ${INIT_FLARESOLVERR}                     # flaresolverr init，来自 .env
+    logging:                                       # 日志配置，来自 .env
+      driver: ${LOGGING_DRIVER}
+      options:
+        max-size: ${LOG_MAX_SIZE}
+    memswap_limit: ${MEMSWAP_LIMIT_FLARESOLVERR}   # 禁止额外 swap（保护闪存）
+    #mem_limit: ${MEM_LIMIT_FLARESOLVERR}           # 硬限制 512MB（当前用量很低，够日常管理用）
+    #mem_swappiness: ${MEM_SWAPPINESS_FLARESOLVERR} # 全局建议配合这个（已在其他地方有
+    networks:
+      - network
+    platform: ${PLATFORM}                          # 平台架构，来自 .env
+    ports:                                         # flaresolverr 端口映射，来自 .env
+      - ${FLARESOLVERR_PORT}
+    privileged: ${PRIVILEGED_FLARESOLVERR}         # 特权模式，来自 .env
+    restart: ${RESTART_POLICY_FLARESOLVERR}        # 重启策略，来自 .env
+    shm_size: ${SHM_SIZE_FLARESOLVERR}             # flaresolverr shm_size，来自 .env
+    volumes:                                       # flaresolverr 挂载路径，来自 .env
+      - ${FLARESOLVERR_CONFIG}
+
 networks:
   network:
     driver: ${NETWORK_TYPE}                               # 网络配置，来自 .env

@@ -21,6 +21,18 @@
 # For more information see the manual pages of crontab(5) and cron(8)
 # 
 # m h  dom mon dow   command
-# 每日 16:59:00 执行
-59 16 * * * cd /home/nanopir3s/Desktop/docker-workspace/docker-arch-subs/subs-check/subs-update-duplicate && echo > ./subs-update-duplicate.log && chmod -v a+x subs-update-duplicate.sh && nohup ./subs-update-duplicate.sh > ./subs-update-duplicate.log 2>&1 & disown 
-59 16 * * * cd /home/nanopir3s/Desktop/docker-workspace/docker-arch-subs/subconverter && echo > ./make_cachefile.log && chmod -v a+x make_cachefile.sh && nohup ./make_cachefile.sh > ./make_cachefile.log 2>&1 & disown
+
+# 每周一 03:00 归档及清理日志
+00 03 * * 1 /usr/bin/flock -n /tmp/nanopi-clean-logs.lock /bin/bash /home/nanopir3s/Desktop/clean-logs.sh >/dev/null 2>&1
+
+# 每日 16:59 更新订阅数据
+59 16 * * * /usr/bin/flock -n /tmp/subs-update-duplicate.lock /bin/bash /home/nanopir3s/Desktop/docker-workspace/docker-arch-subs/subs-check/subs-update-duplicate/subs-update-duplicate.sh >> /home/nanopir3s/Desktop/docker-workspace/docker-arch-subs/subs-check/subs-update-duplicate/subs-update-duplicate.log 2>&1
+
+# 每日 17:05 更新 subconverter 缓存
+05 17 * * * /usr/bin/flock -n /tmp/subconverter-cachefile.lock /bin/bash /home/nanopir3s/Desktop/docker-workspace/docker-arch-subs/subconverter/make_cachefile.sh >> /home/nanopir3s/Desktop/docker-workspace/docker-arch-subs/subconverter/make_cachefile.log 2>&1
+
+# 每月02日 17:59:00 执行
+#59 17 2 * * /usr/bin/flock -n /tmp/docker-workspace-maintenance.lock /bin/bash /home/nanopir3s/Desktop/docker-workspace-maintenance.sh >> /home/nanopir3s/Desktop/docker-workspace-maintenance.log 2>&1
+
+# 每周日 17:59 更新及维护 Docker Workspace
+59 17 * * 0 /usr/bin/flock -n /tmp/docker-workspace-maintenance.lock /bin/bash /home/nanopir3s/Desktop/docker-workspace-maintenance.sh >> /home/nanopir3s/Desktop/docker-workspace-maintenance.log 2>&1

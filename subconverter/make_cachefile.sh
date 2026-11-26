@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
+
+# 自动定位脚本所在目录
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
 
 # 某些规则或者节点文件即使代理也无法下载
 # 报类似 CACHE NOT EXIST: 'https://', creating new cache. 但是也无法下载
 # 则可以尝试，手动下载创建 subconverter cache 生成缓存文件，这样 subconverter 会直接使用缓存文件
 mkdir -pv base/cache
-pushd cache 2>/dev/null
+pushd base/cache 2>/dev/null
 
 # bash shell 支持模拟数组
 URLS=(

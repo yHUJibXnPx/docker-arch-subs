@@ -12,9 +12,9 @@
   },
   {
     "id": 1,
-    "remarks": "Fukki-Z/nodefree",
-    "site": "https://nodefree.org/f/freenode|Fukki-Z/nodefree|FiFier/v2rayShare",
-    "url": "https://nodefree.githubrowcontent.com/2025/09/20250925.yaml|https://nodefree.githubrowcontent.com/2025/09/20250925.txt",
+    "remarks": "www.stairnode.com",
+    "site": "https://www.stairnode.com/daily",
+    "url": "https://nodesub.stairnode.com/2026/11/stair-20261126.yaml|https://nodesub.stairnode.com/2026/11/stair-20261126.txt",
     "update_method": "change_date",
     "enabled": true
   },
@@ -89,6 +89,8 @@ import argparse
 from datetime import datetime
 # pip install beautifulsoup4
 from bs4 import BeautifulSoup
+# 场外协助过 cloudflare
+from cf_fetch import CFSession
 
 # 配置日志记录
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -101,7 +103,8 @@ class Update:
 
     def __init__(self, json_file):
         self.json_file = json_file
-        self.session = requests.Session()  # 创建请求会话
+        #self.session = requests.Session()  # 创建请求会话
+        self.session = CFSession()          # 创建请求会话
         # 统一为 session 设置浏览器 UA，防止被目标网站拦截
         self.session.headers.update({
             "User-Agent": (
@@ -321,7 +324,7 @@ class Update:
             links = self.process_links(date_url, uuid_pattern)
             return links if links else current_url
         elif id == 1:
-            new_url = f'https://nodefree.githubrowcontent.com/{this_year}/{this_month_str}/{this_today}.yaml|https://nodefree.githubrowcontent.com/{this_year}/{this_month_str}/{this_today}.txt'
+            new_url = f'https://nodesub.stairnode.com/{this_year}/{this_month_str}/stair-{this_today}.yaml|https://nodesub.stairnode.com/{this_year}/{this_month_str}/stair-{this_today}.txt'
         elif id == 2:
             new_url = f'https://node.freeclashnode.com/uploads/{this_year}/{this_month_str}/0-{this_today}.txt|https://node.freeclashnode.com/uploads/{this_year}/{this_month_str}/1-{this_today}.txt|https://node.freeclashnode.com/uploads/{this_year}/{this_month_str}/2-{this_today}.txt|https://node.freeclashnode.com/uploads/{this_year}/{this_month_str}/3-{this_today}.txt|https://node.freeclashnode.com/uploads/{this_year}/{this_month_str}/4-{this_today}.txt|https://node.freeclashnode.com/uploads/{this_year}/{this_month_str}/0-{this_today}.yaml|https://node.freeclashnode.com/uploads/{this_year}/{this_month_str}/1-{this_today}.yaml|https://node.freeclashnode.com/uploads/{this_year}/{this_month_str}/2-{this_today}.yaml|https://node.freeclashnode.com/uploads/{this_year}/{this_month_str}/3-{this_today}.yaml|https://node.freeclashnode.com/uploads/{this_year}/{this_month_str}/4-{this_today}.yaml'
         elif id == 3:

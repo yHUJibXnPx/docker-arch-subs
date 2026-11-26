@@ -10,6 +10,8 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from ruamel.yaml import YAML
+# 场外协助过 cloudflare
+from cf_fetch import CFSession
 
 # ========== Config / Debug toggles ==========
 DEBUG_GITHUB_FAIL = False              # 打开后会打印无法解析的原始内联块（默认关）
@@ -31,7 +33,8 @@ def log(msg):
     print(msg)
 
 # ========== requests session with retry/backoff ==========
-session = requests.Session()
+session = requests.Session()  # 创建请求会话
+session = CFSession()         # 创建请求会话
 retries = Retry(total=3, backoff_factor=0.8, status_forcelist=(429, 500, 502, 503, 504))
 session.mount("http://", HTTPAdapter(max_retries=retries))
 session.mount("https://", HTTPAdapter(max_retries=retries))

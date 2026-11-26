@@ -93,6 +93,7 @@ docker multi-arch 本项目通过 Docker Compose 组合了多架构的镜像，�
 [hub.docker.com asdlokj1qpi23/subconverter](https://hub.docker.com/r/asdlokj1qpi23/subconverter)  
 [hub.docker.com stilleshan/subconverter](https://hub.docker.com/r/stilleshan/subconverter)  
 [hub.docker.com tindy2013/subconverter](https://hub.docker.com/r/tindy2013/subconverter)  
+[github FlareSolverr/FlareSolverr](https://github.com/FlareSolverr/FlareSolverr)  
 
 # 声明
 本项目仅作学习交流使用，用于解决生理需求，学习各种姿势，不做任何违法行为。仅供交流学习使用，出现违法问题我负责不了，我也没能力负责，我没工作，也没收入，年纪也大了，你就算灭了我也没用，我也没能力负责。

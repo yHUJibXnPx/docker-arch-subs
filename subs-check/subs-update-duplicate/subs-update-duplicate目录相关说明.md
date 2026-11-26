@@ -26,6 +26,7 @@
     ├── subs-update-duplicate.log           # crontab 自动执行配合docker容器产生的日志
     ├── subs-update-duplicate.sh            # 通过shell脚本粘合python脚本执行
     ├── other_links_merged.py               # 请求指定订阅链接生成merged_base64.txt节点集合文件
+    ├── cf_fetch.py                         # 场外协助 FlareSolverr 127.0.0.1:8191
     └── update-json-v1.0.py                 # 动态更新sub_list.json节点脚本
     ```
 1. 首先本地进入 `cfdata` 执行 `start.sh` 然后让它运行着
