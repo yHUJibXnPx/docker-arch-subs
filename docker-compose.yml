@@ -16,6 +16,7 @@ services:
           memory: ${MEM_LIMIT_MIN_SUB_STORE}
     environment:                                          # 环境变量，来自 .env
       - SUB_STORE_FRONTEND_BACKEND_PATH=${SUB_STORE_FRONTEND_BACKEND_PATH}
+      - SUB_STORE_CORS_ALLOWED_ORIGINS=${SUB_STORE_CORS_ALLOWED_ORIGINS}
       - TZ=${TIMEZONE}
       - HTTP_PROXY=${PROXY_HTTP}
       - HTTPS_PROXY=${PROXY_HTTPS}
@@ -38,6 +39,7 @@ services:
       - network
     platform: ${PLATFORM}                                 # 平台架构，来自 .env
     ports:                                                # 端口映射，来自 .env
+      - ${PORT_SUB_STORE_3000}
       - ${PORT_SUB_STORE_3001}
     privileged: ${PRIVILEGED_SUB_STORE}                # 特权模式，来自 .env
     restart: ${RESTART_POLICY_SUB_STORE}               # 重启策略，来自 .env
